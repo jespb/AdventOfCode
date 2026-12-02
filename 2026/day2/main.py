@@ -26,7 +26,7 @@ def main():
             if i2>i1:
                 dist[c1+c2] = i2-i1
             else:
-                dist[c1+c2] = 
+                dist[c1+c2] = len(line)-i2+i1
 
 
     for e in example[:1]:
