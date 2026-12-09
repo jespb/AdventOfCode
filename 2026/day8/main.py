@@ -22,6 +22,9 @@ def whichGroup(n):
 def firstElem(n):
     return n*(n+1)//2
 
+def lastElem(n):
+    return firstElem(n+1)-1
+
 def main(filename):
     f = open(filename)
 
@@ -35,32 +38,18 @@ def main(filename):
 
     print(pw)
 
+    start  += 100000000000000
 
-    #start += 100000000000000
-    #start += 0
-    #seed = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:len(seed)]
-    #target_len = start+length
+    ls = len(seed)
+    for v in range(start-1, start+length-1):
 
-    #pw = step(seed, target_len)
+        while v >= ls:
+            g = whichGroup(v-ls)
+            index_in_g = lastElem(g) - (v-ls)
+            v = g + index_in_g 
 
-    #for i in range(start, start+length):
-    #    ind = i
-    #    while ind >= len(seed):
-    #        g = whichGroup(ind)
-    #        gfirst = firstElem(g)
-    #        ind_g = ind - gfirst
-    #        len_g = g+1
-
-    #        k = ind - len(seed)
-    #        ind = k
-    #    print(pw[ind])
-            
-
-
-
-
-
-    print(pw)
+        print(seed[v], end="")
+    print()
 
 
 
@@ -69,5 +58,10 @@ def main(filename):
 
 
 
-for f in files[:1]:
+
+
+
+
+
+for f in files[:]:
     main(f)
